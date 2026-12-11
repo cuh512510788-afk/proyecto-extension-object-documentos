@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .actor-box { fill: #1e3a8a; stroke: #0f172a; stroke-width: 1.5; }
+      .doc-box { fill: #0f766e; stroke: #0f172a; stroke-width: 1.5; }
+      .ext-box { fill: #4338ca; stroke: #0f172a; stroke-width: 1.5; }
+      .actor-text { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+      .lifeline { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6,5; }
+      .msg { font-family: Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .ok { font-family: Consolas, monospace; font-size: 11px; fill: #047857; font-weight: bold; }
+      .warn { font-family: Consolas, monospace; font-size: 11px; fill: #b45309; font-weight: bold; }
+    </style>
+    <marker id="seq-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="seq-ok" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="690" fill="#f8fafc"/>
+  <text x="30" y="36" class="title">Diagrama de Secuencia UML — Consulta de Extensiones Disponibles y Ausentes</text>
+  <text x="30" y="56" class="subtitle">Uso de ExtensionExportable y manejo explícito cuando ExtensionImprimible no está registrada</text>
+
+  <!-- Participantes -->
+  <rect x="45" y="80" width="195" height="42" rx="5" class="actor-box"/>
+  <text x="142" y="106" text-anchor="middle" class="actor-text">ProcesadorDocumentos</text>
+
+  <rect x="315" y="80" width="215" height="42" rx="5" class="doc-box"/>
+  <text x="422" y="106" text-anchor="middle" class="actor-text">BorradorNotasTecnicas</text>
+
+  <rect x="615" y="80" width="215" height="42" rx="5" class="ext-box"/>
+  <text x="722" y="106" text-anchor="middle" class="actor-text">ExportadorDocumentoImpl</text>
+
+  <rect x="895" y="80" width="190" height="42" rx="5" class="ext-box"/>
+  <text x="990" y="106" text-anchor="middle" class="actor-text">ExtensionImprimible</text>
+
+  <!-- Lineas de vida -->
+  <line x1="142" y1="122" x2="142" y2="660" class="lifeline"/>
+  <line x1="422" y1="122" x2="422" y2="660" class="lifeline"/>
+  <line x1="722" y1="122" x2="722" y2="660" class="lifeline"/>
+  <line x1="990" y1="122" x2="990" y2="660" class="lifeline"/>
+
+  <!-- 1. Consulta ExtensionExportable (Presente) -->
+  <line x1="142" y1="168" x2="422" y2="168" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="155" y="161" class="msg">1. obtenerExtension(ExtensionExportable.class)</text>
+
+  <line x1="422" y1="212" x2="142" y2="212" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="155" y="205" class="ok">2. Optional.of(exportador)</text>
+
+  <line x1="142" y1="262" x2="722" y2="262" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="155" y="255" class="msg">3. exportar("MARKDOWN")</text>
+
+  <line x1="722" y1="312" x2="142" y2="312" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="155" y="305" class="ok">4. Contenido exportado en MARKDOWN</text>
+
+  <!-- 2. Consulta ExtensionImprimible (Ausente) -->
+  <line x1="142" y1="395" x2="422" y2="395" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="155" y="388" class="msg">5. obtenerExtension(ExtensionImprimible.class)</text>
+
+  <line x1="422" y1="445" x2="142" y2="445" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-arrow)"/>
+  <text x="155" y="438" class="warn">6. Optional.empty() [No registrada]</text>
+
+  <text x="155" y="510" class="warn">7. Manejo explícito: informa ausencia sin invocar impresión</text>
+</svg>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="710" viewBox="0 0 1140 710">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pkg { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6,4; }
+      .pkg-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.8; }
+      .box-header { fill: #1e3a8a; }
+      .box-header-iface { fill: #0f766e; }
+      .box-header-ext { fill: #4338ca; }
+      .class-name { font-family: Arial, sans-serif; font-size: 12.5px; font-weight: bold; fill: #ffffff; }
+      .stereotype { font-family: Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #e2e8f0; }
+      .member { font-family: Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+      .rel-label { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+    <marker id="inh" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,6 L0,12 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="710" fill="#f1f5f9"/>
+  <text x="30" y="36" class="title">Diagrama de Clases UML — Patrón Extension Object (Documentos y Capacidades)</text>
+  <text x="30" y="56" class="subtitle">Paquete base: mx.com.cuh.extensiones | Capacidades opcionales registradas por tipo de extensión</text>
+
+  <!-- Paquete Base -->
+  <rect x="25" y="82" width="540" height="600" rx="8" class="pkg"/>
+  <text x="40" y="104" class="pkg-label">paquete: base (Objeto base extensible y tipos de documento)</text>
+
+  <rect x="45" y="122" width="245" height="130" rx="4" class="box"/>
+  <rect x="45" y="122" width="245" height="34" rx="4" class="box-header-iface"/>
+  <text x="167" y="135" text-anchor="middle" class="stereotype">&lt;&lt;interface&gt;&gt;</text>
+  <text x="167" y="149" text-anchor="middle" class="class-name">ObjetoExtensible</text>
+  <text x="55" y="176" class="member">+ registrarExtension(tipo, ext)</text>
+  <text x="55" y="194" class="member">+ obtenerExtension(tipo): Optional</text>
+  <text x="55" y="212" class="member">+ tieneExtension(tipo): boolean</text>
+
+  <rect x="310" y="122" width="235" height="175" rx="4" class="box"/>
+  <rect x="310" y="122" width="235" height="34" rx="4" class="box-header"/>
+  <text x="427" y="135" text-anchor="middle" class="stereotype">&lt;&lt;abstract&gt;&gt; ConcreteSubject</text>
+  <text x="427" y="149" text-anchor="middle" class="class-name">DocumentoBase</text>
+  <text x="320" y="176" class="member">- codigo, titulo, contenido</text>
+  <text x="320" y="194" class="member">- extensiones: Map&lt;Class, Ext&gt;</text>
+  <line x1="310" y1="206" x2="545" y2="206" stroke="#cbd5e1"/>
+  <text x="320" y="226" class="member">+ obtenerInformacionPrincipal()</text>
+  <text x="320" y="244" class="member">+ registrar/obtener/tieneExtension</text>
+
+  <rect x="200" y="385" width="175" height="105" rx="4" class="box"/>
+  <rect x="200" y="385" width="175" height="32" rx="4" class="box-header"/>
+  <text x="287" y="405" text-anchor="middle" class="class-name">ReporteArquitectura</text>
+  <text x="210" y="438" class="member">Registra: Exportable</text>
+  <text x="210" y="456" class="member">Registra: Imprimible</text>
+
+  <rect x="390" y="385" width="165" height="105" rx="4" class="box"/>
+  <rect x="390" y="385" width="165" height="32" rx="4" class="box-header"/>
+  <text x="472" y="405" text-anchor="middle" class="class-name">BorradorNotasTecnicas</text>
+  <text x="400" y="438" class="member">Registra: Exportable</text>
+  <text x="400" y="456" class="member">Sin Imprimible</text>
+
+  <!-- Cliente -->
+  <rect x="45" y="535" width="235" height="115" rx="4" class="box"/>
+  <rect x="45" y="535" width="235" height="32" rx="4" class="box-header"/>
+  <text x="162" y="555" text-anchor="middle" class="class-name">ProcesadorDocumentos</text>
+  <text x="55" y="588" class="member">+ procesar(doc, fmt, copias)</text>
+  <text x="55" y="608" class="member">Consulta extensiones opcionales</text>
+
+  <!-- Paquete Capacidades -->
+  <rect x="595" y="82" width="520" height="600" rx="8" class="pkg"/>
+  <text x="610" y="104" class="pkg-label">paquete: capacidades (Objetos de extensión independientes)</text>
+
+  <rect x="720" y="122" width="265" height="82" rx="4" class="box"/>
+  <rect x="720" y="122" width="265" height="32" rx="4" class="box-header-iface"/>
+  <text x="852" y="135" text-anchor="middle" class="stereotype">&lt;&lt;Extension Interface&gt;&gt;</text>
+  <text x="852" y="149" text-anchor="middle" class="class-name">ExtensionDocumento</text>
+  <text x="730" y="176" class="member">+ getNombreExtension(): String</text>
+
+  <rect x="615" y="255" width="225" height="92" rx="4" class="box"/>
+  <rect x="615" y="255" width="225" height="32" rx="4" class="box-header-ext"/>
+  <text x="727" y="275" text-anchor="middle" class="class-name">ExtensionExportable</text>
+  <text x="625" y="308" class="member">+ exportar(formato): String</text>
+
+  <rect x="870" y="255" width="225" height="92" rx="4" class="box"/>
+  <rect x="870" y="255" width="225" height="32" rx="4" class="box-header-ext"/>
+  <text x="982" y="275" text-anchor="middle" class="class-name">ExtensionImprimible</text>
+  <text x="880" y="308" class="member">+ imprimir(copias): void</text>
+
+  <rect x="615" y="415" width="225" height="105" rx="4" class="box"/>
+  <rect x="615" y="415" width="225" height="32" rx="4" class="box-header"/>
+  <text x="727" y="435" text-anchor="middle" class="class-name">ExportadorDocumentoImpl</text>
+  <text x="625" y="468" class="member">- documento: DocumentoBase</text>
+  <text x="625" y="488" class="member">+ exportar(formato): String</text>
+
+  <rect x="870" y="415" width="225" height="105" rx="4" class="box"/>
+  <rect x="870" y="415" width="225" height="32" rx="4" class="box-header"/>
+  <text x="982" y="435" text-anchor="middle" class="class-name">ImpresoraDocumentoImpl</text>
+  <text x="880" y="468" class="member">- documento, colaImpresion</text>
+  <text x="880" y="488" class="member">+ imprimir(copias): void</text>
+
+  <!-- Relaciones -->
+  <line x1="310" y1="185" x2="290" y2="185" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#inh)"/>
+  <line x1="287" y1="385" x2="400" y2="297" stroke="#4338ca" stroke-width="1.5" marker-end="url(#inh)"/>
+  <line x1="472" y1="385" x2="445" y2="297" stroke="#4338ca" stroke-width="1.5" marker-end="url(#inh)"/>
+
+  <line x1="727" y1="255" x2="815" y2="204" stroke="#0f766e" stroke-width="1.5" marker-end="url(#inh)"/>
+  <line x1="982" y1="255" x2="890" y2="204" stroke="#0f766e" stroke-width="1.5" marker-end="url(#inh)"/>
+
+  <line x1="727" y1="415" x2="727" y2="347" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#inh)"/>
+  <line x1="982" y1="415" x2="982" y2="347" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#inh)"/>
+
+  <line x1="545" y1="165" x2="720" y2="165" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="565" y="155" class="rel-label">almacena extensiones</text>
+</svg>
